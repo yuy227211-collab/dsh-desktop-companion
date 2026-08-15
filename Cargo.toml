@@ -1,0 +1,75 @@
+[package]
+name = "dsh-desktop-companion"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["DSH Desktop Companion contributors"]
+description = "A native cross-platform tray companion for DeepSeek Harness"
+license = "MIT"
+repository = "https://github.com/yuy227211-collab/dsh-desktop-companion"
+homepage = "https://github.com/yuy227211-collab/dsh-desktop-companion"
+readme = "README.md"
+keywords = ["deepseek-harness", "tray", "desktop", "appindicator"]
+categories = ["gui"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+directories = "6.0"
+open = "5.3"
+png = "0.18"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "rustls"] }
+rfd = { version = "0.16", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+single-instance = "0.3"
+sysinfo = "0.39"
+tao = { version = "0.36", default-features = false }
+toml = "1.0"
+tray-icon = { version = "0.24", default-features = false }
+url = "2.5"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rfd = { version = "0.16", default-features = false, features = ["gtk3"] }
+tao = { version = "0.36", default-features = false, features = ["x11"] }
+tray-icon = { version = "0.24", default-features = false, features = ["gtk"] }
+
+[dev-dependencies]
+tempfile = "3.23"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[package.metadata.packager]
+product-name = "DSH Desktop Companion"
+identifier = "io.github.yuy227211-collab.dsh-desktop-companion"
+authors = ["DSH Desktop Companion contributors"]
+publisher = "DSH Desktop Companion contributors"
+homepage = "https://github.com/yuy227211-collab/dsh-desktop-companion"
+license-file = "LICENSE"
+copyright = "Copyright (c) 2026 DSH Desktop Companion contributors"
+category = "Utility"
+icons = ["assets/icon-32.png", "assets/icon-128.png", "assets/icon-256.png"]
+resources = ["config.example.toml", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]
+
+[package.metadata.packager.deb]
+depends = ["libgtk-3-0", "libayatana-appindicator3-1", "xdg-utils"]
+section = "utils"
+
+[package.metadata.packager.deb.files]
+"assets/io.github.yuy227211_collab.dsh_desktop_companion.metainfo.xml" = "usr/share/metainfo/io.github.yuy227211_collab.dsh_desktop_companion.metainfo.xml"
+
+[package.metadata.packager.appimage]
+# tray-icon loads AppIndicator through dlopen, so ldd cannot discover these
+# dependencies automatically when linuxdeploy assembles the AppImage.
+libs = [
+    "libayatana-appindicator3.so.1",
+    "libayatana-indicator3.so.7",
+    "libayatana-ido3-0.4.so.0",
+    "libdbusmenu-gtk3.so.4",
+    "libdbusmenu-glib.so.4",
+]
+
+[package.metadata.packager.appimage.files]
+"assets/io.github.yuy227211_collab.dsh_desktop_companion.metainfo.xml" = "usr/share/metainfo/io.github.yuy227211_collab.dsh_desktop_companion.metainfo.xml"

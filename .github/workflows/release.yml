@@ -1,0 +1,83 @@
+name: Package release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            artifact: linux
+          - os: windows-2025
+            artifact: windows
+          - os: macos-15
+            artifact: macos
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libayatana-appindicator3-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test before packaging
+        run: cargo test --all-features --locked
+
+      - name: Build path-remapped release (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: ./scripts/build-release.sh
+
+      - name: Build path-remapped release (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/build-release.ps1
+
+      - name: Install cargo-packager
+        run: cargo install cargo-packager --version 0.11.8 --locked
+
+      - name: Build native package
+        run: cargo packager --release
+
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-desktop-companion-${{ matrix.artifact }}
+          if-no-files-found: error
+          path: |
+            target/release/*.AppImage
+            target/release/*.deb
+            target/release/*.dmg
+            target/release/*.msi
+            target/release/*-setup.exe
+            target/release/dsh-desktop-companion
+            target/release/dsh-desktop-companion.exe
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: artifacts/*

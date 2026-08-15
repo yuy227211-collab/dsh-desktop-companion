@@ -1,0 +1,10 @@
+/target/
+/work/
+/outputs/
+/.idea/
+/.vscode/
+*.log
+config.toml
+.env
+.env.*
+!.env.example

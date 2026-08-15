@@ -1,0 +1,33 @@
+# Copy this file to the path printed by:
+#   dsh-desktop-companion --print-config-path
+#
+# Commands are executed directly (never through a shell), so each argument is
+# a separate string. Paths beginning with ~/ are expanded at runtime.
+
+schema_version = 1
+display_name = "DeepSeek Harness"
+url = "http://127.0.0.1:3080"
+# health_url = "http://127.0.0.1:3080/health"
+poll_interval_seconds = 5
+start_wait_seconds = 30
+
+# Set this only when the start program opens the browser itself.
+start_opens_url = true
+project_directory = "~/projects/deepseek-harness"
+
+[start]
+program = "~/.local/bin/launch-deepseek-harness"
+args = []
+
+[process]
+type = "systemd-user-unit"
+unit = "deepseek-harness-web.service"
+
+[stop]
+type = "systemd-user-unit"
+unit = "deepseek-harness-web.service"
+
+[logs]
+type = "systemd-user-unit"
+unit = "deepseek-harness-web.service"
+lines = 200

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.yuy227211_collab.dsh_desktop_companion</id>
+  <name>DSH Desktop Companion</name>
+  <summary>Native tray companion for a local DeepSeek Harness service</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      Monitor a locally running DeepSeek Harness service with independent
+      process and HTTP probes, then open, start, inspect, restart, or stop it
+      from a native desktop tray menu.
+    </p>
+  </description>
+  <launchable type="desktop-id">dsh-desktop-companion.desktop</launchable>
+  <url type="homepage">https://github.com/yuy227211-collab/dsh-desktop-companion</url>
+  <developer id="io.github.yuy227211_collab">
+    <name>DSH Desktop Companion contributors</name>
+  </developer>
+  <provides>
+    <binary>dsh-desktop-companion</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-08-15" />
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

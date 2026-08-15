@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original project artwork. No DeepSeek logo or upstream favicon content is used. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Harness heartbeat icon">
+  <path
+    d="M42 55v146M214 55v146M42 128h42l18-35 23 75 22-59 16 19h51"
+    fill="none"
+    stroke="#16c7b7"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="42" cy="55" r="10" fill="#16c7b7"/>
+  <circle cx="214" cy="201" r="10" fill="#16c7b7"/>
+</svg>
