@@ -68,5 +68,7 @@ is the evidence used for the non-disruption result above.
 - Wayland-specific GNOME behavior (the exercised session was X11).
 - Distribution environments without an AppIndicator/StatusNotifier host.
 
-The cross-platform GitHub Actions and packaging workflows are prepared but had
-not run before the repository's first publication.
+After the first publication, GitHub Actions formatting, Clippy, tests, and
+release builds passed on `ubuntu-24.04`, `windows-2025`, and `macos-15` for
+commit `017cb1c`. That is compiler/test evidence only; the Windows and macOS
+runtime limitations above remain.

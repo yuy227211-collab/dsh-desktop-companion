@@ -1,5 +1,7 @@
 # DSH Desktop Companion
 
+[![CI](https://github.com/yuy227211-collab/dsh-desktop-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/yuy227211-collab/dsh-desktop-companion/actions/workflows/ci.yml)
+
 A small, native tray/menu-bar companion for a locally running
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) service.
 It reports the service's real process and HTTP state and exposes safe shortcuts
@@ -23,8 +25,8 @@ artwork.
 | Platform | Target experience | Current validation |
 | --- | --- | --- |
 | Linux / GNOME | AppIndicator/StatusNotifier tray menu | Built and exercised on GNOME 46; see [validation notes](docs/validation/linux-gnome-46.md) |
-| Windows 10/11 | Notification-area tray menu | Workflow prepared; neither CI nor hardware validation has run yet |
-| macOS 13+ | Accessory menu-bar item without a Dock icon | Workflow prepared; neither CI nor hardware validation has run yet |
+| Windows 10/11 | Notification-area tray menu | CI formatting, tests, Clippy, and release build pass; hardware behavior untested |
+| macOS 13+ | Accessory menu-bar item without a Dock icon | CI formatting, tests, Clippy, and release build pass; hardware behavior untested |
 
 On stock GNOME, an AppIndicator host extension is required because GNOME Shell
 does not expose legacy tray icons by itself. Ubuntu commonly ships one; other
@@ -157,9 +159,10 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features --locked
 ```
 
-GitHub Actions is configured to run those checks on Linux, Windows, and macOS;
-it has not run before the repository's first push. Tagging `v*` starts a draft
-packaging workflow, but publishing a trustworthy public release still requires
+GitHub Actions runs those checks on Linux, Windows, and macOS. All three jobs
+passed for the first cross-platform fix on 2026-08-15. This is build evidence,
+not Windows or macOS tray-runtime evidence. Tagging `v*` starts a draft
+packaging workflow, but publishing signed packages still requires
 maintainer-owned code-signing credentials configured as GitHub secrets. No
 secret belongs in the repository.
 
@@ -171,8 +174,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and
 这是一个独立的 DeepSeek Harness 桌面托盘伴侣。状态同时来自真实进程
 和 HTTP 探测，不使用 UI 内部开关冒充运行状态；停止和重启前必须确认。
 程序不收集遥测、不接触账号，也拒绝在 URL 中保存疑似凭证。Linux GNOME
-46 已作为 MVP 验证目标；Windows 与 macOS 目前仅有代码/CI 构建目标，未做
-实机验证，发布前必须补齐签名与平台验收。
+46 已作为 MVP 验证目标；Windows 与 macOS 的格式、测试、Clippy 和 release
+构建已在 GitHub CI 通过，但未做实机托盘验证，发布签名包前必须补齐签名与
+平台验收。
 
 ## License
 
