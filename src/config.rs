@@ -136,10 +136,9 @@ pub enum LogSource {
 
 impl AppConfig {
     pub fn platform_default() -> Self {
-        let home = BaseDirs::new().map(|dirs| dirs.home_dir().to_path_buf());
-
         #[cfg(target_os = "linux")]
         {
+            let home = BaseDirs::new().map(|dirs| dirs.home_dir().to_path_buf());
             let launcher = home
                 .as_ref()
                 .map(|h| h.join(".local/bin/launch-deepseek-harness"));
